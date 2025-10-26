@@ -1,0 +1,152 @@
+[
+  {
+    "id": "125471565",
+    "name": "FAMILY ASSISTANT",
+    "salary_from": 300000,
+    "salary_to": null,
+    "salary_currency": "RUR",
+    "employer": {
+      "id": "2097",
+      "name": "ТВОЕ",
+      "url": "https://api.hh.ru/employers/2097",
+      "alternate_url": "https://hh.ru/employer/2097",
+      "logo_urls": {
+        "original": "https://img.hhcdn.ru/employer-logo-original/232553.gif",
+        "90": "https://img.hhcdn.ru/employer-logo/743753.png",
+        "240": "https://img.hhcdn.ru/employer-logo/743754.png"
+      },
+      "vacancies_url": "https://api.hh.ru/vacancies?employer_id=2097",
+      "country_id": 1,
+      "accredited_it_employer": false,
+      "trusted": true
+    },
+    "area": {
+      "id": "1",
+      "name": "Москва",
+      "url": "https://api.hh.ru/areas/1"
+    },
+    "link": "https://hh.ru/vacancy/125471565",
+    "description": "",
+    "requirements": "Organization of house/ personal belongings movings from one country to another or within one country abroad. Organization of rental housing..."
+  },
+  {
+    "id": "123701630",
+    "name": "HRBP/HRD (IT, Saas)",
+    "salary_from": 200000,
+    "salary_to": 300000,
+    "salary_currency": "RUR",
+    "employer": {
+      "id": "1723062",
+      "name": "Any",
+      "url": "https://api.hh.ru/employers/1723062",
+      "alternate_url": "https://hh.ru/employer/1723062",
+      "logo_urls": {
+        "original": "https://img.hhcdn.ru/employer-logo-original/1371918.jpeg",
+        "90": "https://img.hhcdn.ru/employer-logo/7107574.jpeg",
+        "240": "https://img.hhcdn.ru/employer-logo/7107575.jpeg"
+      },
+      "vacancies_url": "https://api.hh.ru/vacancies?employer_id=1723062",
+      "country_id": 1,
+      "accredited_it_employer": true,
+      "trusted": true
+    },
+    "area": {
+      "id": "1",
+      "name": "Москва",
+      "url": "https://api.hh.ru/areas/1"
+    },
+    "link": "https://hh.ru/vacancy/123701630",
+    "description": "",
+    "requirements": "Нам нужен человек с высокой личной зрелостью — тот, кто спокойно держится на волнах изменений, умеет слышать бизнес и готов не..."
+  },
+  {
+    "id": "126361538",
+    "name": "Директор отдела маркетинга",
+    "salary_from": 200000,
+    "salary_to": 250000,
+    "salary_currency": "RUR",
+    "employer": {
+      "id": "3350812",
+      "name": "Any Service",
+      "url": "https://api.hh.ru/employers/3350812",
+      "alternate_url": "https://hh.ru/employer/3350812",
+      "logo_urls": {
+        "original": "https://img.hhcdn.ru/employer-logo-original/622282.jpg",
+        "90": "https://img.hhcdn.ru/employer-logo/2930280.jpeg",
+        "240": "https://img.hhcdn.ru/employer-logo/2930281.jpeg"
+      },
+      "vacancies_url": "https://api.hh.ru/vacancies?employer_id=3350812",
+      "country_id": 1,
+      "accredited_it_employer": false,
+      "trusted": true
+    },
+    "area": {
+      "id": "1",
+      "name": "Москва",
+      "url": "https://api.hh.ru/areas/1"
+    },
+    "link": "https://hh.ru/vacancy/126361538",
+    "description": "",
+    "requirements": "Опыт работы от 2-х лет на аналогичной должности. Наличие свежих кейсов. Знание инструментов таргетинга и уверенное владение платформами: Авито..."
+  },
+  {
+    "id": "126836767",
+    "name": "Дизайнер-консультант (Мебель / Интерьеры класса Люкс / Дизайн)",
+    "salary_from": 150000,
+    "salary_to": 250000,
+    "salary_currency": "RUR",
+    "employer": {
+      "id": "2765858",
+      "name": "Эни Хоум",
+      "url": "https://api.hh.ru/employers/2765858",
+      "alternate_url": "https://hh.ru/employer/2765858",
+      "logo_urls": {
+        "original": "https://img.hhcdn.ru/employer-logo-original-round/2776334.jpeg",
+        "90": "https://img.hhcdn.ru/employer-logo-round/2776335.jpeg",
+        "240": "https://img.hhcdn.ru/employer-logo-round/2776336.jpeg"
+      },
+      "vacancies_url": "https://api.hh.ru/vacancies?employer_id=2765858",
+      "country_id": 1,
+      "accredited_it_employer": false,
+      "trusted": true
+    },
+    "area": {
+      "id": "1",
+      "name": "Москва",
+      "url": "https://api.hh.ru/areas/1"
+    },
+    "link": "https://hh.ru/vacancy/126836767",
+    "description": "",
+    "requirements": "Успешный и подтвержденный опыт продаж в сегментах Premium/lux (обязательно). Умение продавать себя, компанию, создавать уверенность в глазах заказчика! "
+  },
+  {
+    "id": "126750049",
+    "name": "Электромонтажник по силовым сетям и электрооборудованию",
+    "salary_from": 170000,
+    "salary_to": 200000,
+    "salary_currency": "RUR",
+    "employer": {
+      "id": "3350812",
+      "name": "Any Service",
+      "url": "https://api.hh.ru/employers/3350812",
+      "alternate_url": "https://hh.ru/employer/3350812",
+      "logo_urls": {
+        "original": "https://img.hhcdn.ru/employer-logo-original/622282.jpg",
+        "90": "https://img.hhcdn.ru/employer-logo/2930280.jpeg",
+        "240": "https://img.hhcdn.ru/employer-logo/2930281.jpeg"
+      },
+      "vacancies_url": "https://api.hh.ru/vacancies?employer_id=3350812",
+      "country_id": 1,
+      "accredited_it_employer": false,
+      "trusted": true
+    },
+    "area": {
+      "id": "1",
+      "name": "Москва",
+      "url": "https://api.hh.ru/areas/1"
+    },
+    "link": "https://hh.ru/vacancy/126750049",
+    "description": "",
+    "requirements": "Опыт работы от 1 года (есть учебный центр для повышения квалификации). Наличие удостоверения (корочки)."
+  }
+]
