@@ -5,7 +5,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import requests
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 class Vacancy:
     """Организует информацию о вакансиях"""
@@ -38,8 +40,8 @@ class Vacancy:
     ):
         self._id = str(id)
         self._name = name
-        self._salary_from = salary_from
-        self._salary_to = salary_to
+        self._salary_from = self._validate(salary_from)
+        self._salary_to = self._validate(salary_to)
         self._salary_currency = salary_currency
         self._employer = employer or {}
         self._area = area or {}
@@ -89,6 +91,13 @@ class Vacancy:
         if self._salary_from and self._salary_to:
             return (self._salary_from + self._salary_to) / 2
         return self._salary_from or self._salary_to
+
+    def _validate(self, value):
+        if not isinstance(value, (int, float)):
+            return 0
+        if value <= 0:
+            return 0
+        return value
 
     def __lt__(self, other: "Vacancy") -> bool:
         """Сравниение зарплат"""
@@ -145,33 +154,12 @@ class Vacancy:
 class JSONFileManager(ABC):
     """Абстрактный класс для класса управления файлами"""
 
-    @property
-    @abstractmethod
-    def filename(self) -> str:
-        pass
-
-    @abstractmethod
-    def _ensure_file_exists(self)->Any:
-        pass
-
     @abstractmethod
     def _read_data(self) -> List[Dict[str, Any]]:
         pass
 
     @abstractmethod
-    def _write_data(self, data: List[Dict[str, Any]])->Any:
-        pass
-
-    @abstractmethod
-    def _get_item_identifier(self, item: Dict[str, Any]) -> str:
-        pass
-
-    @abstractmethod
-    def _validate_item(self, item: Dict[str, Any]) -> bool:
-        pass
-
-    @abstractmethod
-    def read_all(self) -> List[Dict[str, Any]]:
+    def _write_data(self, data: List[Dict[str, Any]]) -> Any:
         pass
 
     @abstractmethod
@@ -179,19 +167,7 @@ class JSONFileManager(ABC):
         pass
 
     @abstractmethod
-    def add_multiple(self, items: List[Dict[str, Any]]) -> int:
-        pass
-
-    @abstractmethod
     def delete(self, identifier: Any) -> bool:
-        pass
-
-    @abstractmethod
-    def clear_all(self)->Any:
-        pass
-
-    @abstractmethod
-    def get_count(self) -> int:
         pass
 
 
@@ -206,7 +182,7 @@ class VacancyFileManager(JSONFileManager):
     def filename(self) -> str:
         return self._filename
 
-    def _ensure_file_exists(self)->Any:
+    def _ensure_file_exists(self) -> Any:
         """Проверка существования файла"""
         if not os.path.exists(self._filename):
             with open(self._filename, "w", encoding="utf-8") as f:
@@ -220,7 +196,7 @@ class VacancyFileManager(JSONFileManager):
         except (json.JSONDecodeError, FileNotFoundError):
             return []
 
-    def _write_data(self, data: List[Dict[str, Any]])->Any:
+    def _write_data(self, data: List[Dict[str, Any]]) -> Any:
         """Отправить информацию в файл"""
         with open(self._filename, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
@@ -254,7 +230,7 @@ class VacancyFileManager(JSONFileManager):
             return True
         return False
 
-    def clear_all(self)->Any:
+    def clear_all(self) -> Any:
         self._write_data([])
 
     def get_count(self) -> int:
@@ -267,19 +243,15 @@ class VacancyFileManager(JSONFileManager):
         return bool(item.get("id") and item.get("name"))
 
 
-class AbstractParser(ABC):
+class AbstractApiClient(ABC):
     """Абстрактный класс для парсера"""
 
     @abstractmethod
-    def load_vacancies(self, keyword: str)->Any:
-        pass
-
-    @abstractmethod
-    def _parse_vacancy(self, item: Dict[str, Any]) -> Vacancy:
+    def load_vacancies(self, keyword: str) -> Any:
         pass
 
 
-class HHClient(AbstractParser):
+class HHClient(AbstractApiClient):
     """Загружет и обрабатывает информацию"""
 
     def __init__(self, email: str):
@@ -340,12 +312,12 @@ class HHClient(AbstractParser):
 class JobSearchApp:
     """Вызывает остальные классы и запрашивает информацию у пользователя"""
 
-    def __init__(self)->None:
+    def __init__(self) -> None:
         self.client = None
         self.file_manager = None
         self.current_vacancies = []
 
-    def run(self)->Any:
+    def run(self) -> Any:
         """Основная функция взаимодействия с пользователем"""
         print("=== ПРИЛОЖЕНИЕ ПО ПОИСКУ ИНФОРМАЦИИ ===\n")
         self._setup()
@@ -367,7 +339,7 @@ class JobSearchApp:
             else:
                 print("недопустимый ответ")
 
-    def _setup(self)-> Any:
+    def _setup(self) -> Any:
         """Функция получающая от пользователя информацию о email и файле хранения данных"""
         email = input("Введите email для работы HH.ru API: ").strip()
         if not email:
@@ -375,7 +347,8 @@ class JobSearchApp:
         self.client = HHClient(email)
         filename = input("Введите имя файла для сохранения данных (по умолчанию: jobs.json): ").strip()
         if not filename:
-            filename = BASE_DIR/"data/jobs.json"
+            filename = BASE_DIR / "data/jobs.json"
+        else: filename =str( BASE_DIR / "data"/filename)
         self.file_manager = VacancyFileManager(filename)
         print("Данные получены!\n")
 
@@ -390,7 +363,7 @@ class JobSearchApp:
         print("6. Выход")
         return input("Выберите (1-6): ").strip()
 
-    def _search_vacancies(self)->Any:
+    def _search_vacancies(self) -> Any:
         """Поиск лучших вакансий"""
         keyword = input("Введите ключевое слово: ").strip()
         if not keyword:
@@ -415,7 +388,7 @@ class JobSearchApp:
         for i, vac in enumerate(self.current_vacancies, 1):
             print(f"{i}. {vac}")
 
-    def _show_vacancies(self)-> None:
+    def _show_vacancies(self) -> None:
         """Показать вакансии"""
         if not self.current_vacancies:
             print("Информация не загрузилась!")
@@ -424,7 +397,7 @@ class JobSearchApp:
         for i, vac in enumerate(self.current_vacancies, 1):
             print(f"{i}. {vac}")
 
-    def _delete_vacancies(self)-> None:
+    def _delete_vacancies(self) -> None:
         """Удалить вакансии"""
         if not self.current_vacancies:
             print("Для удаления ничего нет!")
@@ -447,7 +420,7 @@ class JobSearchApp:
         except ValueError:
             print("Недопустимый ответ!")
 
-    def _save_vacancies(self)->Any:
+    def _save_vacancies(self) -> Any:
         """Сохранить вакансии"""
         if not self.current_vacancies:
             print("Нечего сохранять!")
@@ -457,7 +430,7 @@ class JobSearchApp:
         saved_count = self.file_manager.add_multiple(vacancy_dicts)
         print(f"Сохранено {saved_count} записей в {self.file_manager.filename}")
 
-    def _load_vacancies(self)-> Any:
+    def _load_vacancies(self) -> Any:
         """Загрузить вакансии"""
         vacancy_dicts = self.file_manager.read_all()
 
