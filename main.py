@@ -1,4 +1,4 @@
-from src.utils import JobSearchApp
+from src.file_interactio import JobSearchApp
 
 if __name__ == "__main__":
 

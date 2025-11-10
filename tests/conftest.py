@@ -3,6 +3,7 @@ import tempfile
 import json
 import os
 
+
 @pytest.fixture
 def sample_vacancy_data():
 
@@ -14,5 +15,5 @@ def sample_vacancy_data():
         "salary_currency": "RUB",
         "employer": {"name": "Test Corp"},
         "area": {"name": "Test City"},
-        "link": "https://example.com/test"
+        "link": "https://example.com/test",
     }
